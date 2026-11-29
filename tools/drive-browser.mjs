@@ -5,7 +5,8 @@
 //   node tools/drive-browser.mjs --query "?shot=flight" --out screenshots/1-flight.jpg
 //   node tools/drive-browser.mjs --script tools/playtest-build.mjs
 //
-// Flags: --query <text> the page's query string; --out <file.png|.jpg> a screenshot to write;
+// Flags: --file to open game/index.html from disk (file://) instead of through the server;
+// --query <text> the page's query string; --out <file.png|.jpg> a screenshot to write;
 // --wait <ms> to let the page run first (default 600); --eval <js> an expression to print;
 // --script <file> a module whose default export is `async (page) => {}`; --quality <1-100> for
 // JPEG; --width / --height the window size (default 1280 by 800); --chrome <path>.
@@ -23,6 +24,9 @@ const flag = (name, fallback) => {
   return index === -1 ? fallback : args[index + 1];
 };
 
+/** --file opens game/index.html straight from disk (file://), as a double-click does, with no server. */
+const fileMode = args.includes('--file');
+const gameFileUrl = pathToFileURL(join(repo, 'game')).href + '/';
 const width = Number(flag('width', 1280));
 const height = Number(flag('height', 800));
 const servePort = Number(flag('port', 8137));
@@ -125,7 +129,7 @@ try {
     } else if (method === 'Log.entryAdded' && params.entry.level === 'error') {
       failures += 1;
       console.error(`LOG error: ${params.entry.text} ${params.entry.url ?? ''}`);
-    } else if (method === 'Network.requestWillBeSent' && !params.request.url.startsWith(`http://127.0.0.1:${servePort}/`) && !params.request.url.startsWith('data:')) {
+    } else if (method === 'Network.requestWillBeSent' && !params.request.url.startsWith(`http://127.0.0.1:${servePort}/`) && !params.request.url.startsWith('data:') && !(fileMode && params.request.url.startsWith(gameFileUrl))) {
       failures += 1;
       console.error(`NETWORK: the page asked for ${params.request.url}`);
     }
@@ -139,7 +143,8 @@ try {
   const page = {
     sleep,
     async open(query = '') {
-      await session.send('Page.navigate', { url: `http://127.0.0.1:${servePort}/${query}` });
+      const url = fileMode ? `${gameFileUrl}index.html${query}` : `http://127.0.0.1:${servePort}/${query}`;
+      await session.send('Page.navigate', { url });
       await sleep(Number(flag('wait', 600)));
     },
     /** Evaluate an expression in the page and answer its JSON value. */

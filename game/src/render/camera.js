@@ -5,7 +5,7 @@
 const MIN_ZOOM = 14;
 const MAX_ZOOM = 110;
 
-export class Camera {
+class Camera {
   constructor() {
     this.x = 0;
     this.y = 0;

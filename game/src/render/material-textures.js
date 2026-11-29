@@ -2,8 +2,6 @@
 // pine grain, brushed steel, speckled granite, packed earth, bedrock strata and crate boards.
 // Nothing is loaded from a file; every tile is drawn here from a fixed seed.
 
-import { createRandom } from '../core/seeded-random.js';
-import { MATERIALS } from '../parts/materials.js';
 
 function createTile(width, height, paint) {
   const tile = document.createElement('canvas');
@@ -127,7 +125,7 @@ function paintCrateBoards(ctx, width, height) {
 }
 
 /** Every pattern the painters use, made for one drawing context. */
-export function createMaterialTextures(ctx) {
+function createMaterialTextures(ctx) {
   const pattern = (width, height, paint) => ctx.createPattern(createTile(width, height, paint), 'repeat');
   return {
     wood: pattern(160, 40, paintPineGrain),

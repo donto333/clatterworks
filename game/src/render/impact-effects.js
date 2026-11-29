@@ -2,12 +2,11 @@
 // when a plank splits, a fireball and shock ring for a keg, rocket flame, and the odd comic
 // "SNAP!" where a rivet lets go. All of it is particles in world space, drawn over the parts.
 
-import { GRAVITY } from '../yard/assemble-yard.js';
 
 const MAX_PARTICLES = 1100;
 const FLAME_COLOURS = ['#fff6d0', '#ffd866', '#ff9d2e', '#f2542d', '#7a3b2e'];
 
-export class ImpactEffects {
+class ImpactEffects {
   constructor(random) {
     this.random = random;
     this.particles = [];

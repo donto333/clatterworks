@@ -1,7 +1,7 @@
 // The materials parts are made of: how heavy, grippy and bouncy each one is, how much load its
 // rivets carry before they shear, and the colours the renderer paints it with.
 
-export const MATERIALS = {
+const MATERIALS = {
   wood: {
     name: 'Pine',
     density: 0.55,

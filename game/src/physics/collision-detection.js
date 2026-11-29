@@ -3,7 +3,7 @@
 // depth and a feature id that stays the same while the same corners stay in touch), or null.
 
 /** Where bodies `a` and `b` overlap, or null when they do not. */
-export function findContactManifold(a, b) {
+function findContactManifold(a, b) {
   const kindA = a.shape.kind;
   const kindB = b.shape.kind;
   if (kindA === 'circle' && kindB === 'circle') return collideCircles(a, b);

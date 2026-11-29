@@ -57,6 +57,37 @@
     <p id="menu-footnote">Build with the mouse · Space sets the yard live · A/D drive · W rockets · X kegs · R rewinds</p>
   </section>
 </main>
-<script type="module" src="./src/main.js"></script>
+<!--
+  Plain (classic) scripts, not ES modules, so the game also runs when index.html is opened
+  straight from disk (file://), where a browser refuses to load modules. They share one global
+  scope and run in this order: every file comes after the files whose names it uses.
+-->
+<script src="./src/core/seeded-random.js"></script>
+<script src="./src/core/progress-store.js"></script>
+<script src="./src/audio/workshop-sounds.js"></script>
+<script src="./src/physics/rigid-body.js"></script>
+<script src="./src/physics/collision-detection.js"></script>
+<script src="./src/physics/contact-solver.js"></script>
+<script src="./src/physics/joints.js"></script>
+<script src="./src/physics/physics-world.js"></script>
+<script src="./src/parts/materials.js"></script>
+<script src="./src/parts/part-catalog.js"></script>
+<script src="./src/build/blueprint.js"></script>
+<script src="./src/build/build-tools.js"></script>
+<script src="./src/challenges/challenge-list.js"></script>
+<script src="./src/yard/assemble-yard.js"></script>
+<script src="./src/yard/yard-simulation.js"></script>
+<script src="./src/render/camera.js"></script>
+<script src="./src/render/impact-effects.js"></script>
+<script src="./src/render/backdrop-painter.js"></script>
+<script src="./src/render/material-textures.js"></script>
+<script src="./src/render/part-painter.js"></script>
+<script src="./src/render/yard-renderer.js"></script>
+<script src="./src/ui/build-toolbar.js"></script>
+<script src="./src/ui/heads-up-display.js"></script>
+<script src="./src/input/pointer-and-keys.js"></script>
+<script src="./src/screenshots/staged-scenes.js"></script>
+<script src="./src/workshop-game.js"></script>
+<script src="./src/main.js"></script>
 </body>
 </html>

@@ -276,10 +276,10 @@ const freeYard = {
   },
 };
 
-export const CHALLENGES = [gorgeRun, shakyHeights, lanternSiege, featherDrop, wagonBridge, cleanSweep, freeYard];
+const CHALLENGES = [gorgeRun, shakyHeights, lanternSiege, featherDrop, wagonBridge, cleanSweep, freeYard];
 
 /** What a challenge's ground looks like to the build tools: whether a point is inside solid terrain. */
-export function createSite(level) {
+function createSite(level) {
   return {
     groundAt(x, y) {
       for (const slab of level.terrain) {
@@ -295,7 +295,7 @@ export function createSite(level) {
 }
 
 /** Stars for a finished challenge: one for winning, more for spending less. */
-export function starsFor(level, cost) {
+function starsFor(level, cost) {
   if (level.sandbox) return 0;
   return 1 + (cost <= level.par[0] ? 1 : 0) + (cost <= level.par[1] ? 1 : 0);
 }

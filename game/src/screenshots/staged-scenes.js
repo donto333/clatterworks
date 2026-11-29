@@ -3,7 +3,6 @@
 // forward under scripted keys until its moment comes, then holds the frame. Effects draw from a
 // fixed seed, so the same name always gives the same picture.
 
-import { CHALLENGES } from '../challenges/challenge-list.js';
 
 const FRAME = 1 / 60;
 const NO_KEYS = { drive: 0, thrust: false, detonate: false };
@@ -64,7 +63,7 @@ function buildHalfTower(blueprint, site) {
   blueprint.placeBeam('plank', -1, -5, 0, -8.9, site);
 }
 
-export const SCENES = {
+const SCENES = {
   /** Mid-flight: the rocket cart has left the ramp and is over the gorge with both rockets burning. */
   flight: {
     challenge: 'gorge-run',
@@ -132,7 +131,7 @@ export const SCENES = {
 };
 
 /** Stage the named scene on `game` and hold it still. An unknown name stages the first scene. */
-export function stageScreenshotScene(name, game) {
+function stageScreenshotScene(name, game) {
   const scene = SCENES[name] ?? SCENES.flight;
   game.loadChallenge(CHALLENGES.findIndex((level) => level.id === scene.challenge), { fresh: true });
   scene.build(game.blueprint, game.site);

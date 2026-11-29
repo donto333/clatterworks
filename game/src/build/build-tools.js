@@ -3,8 +3,6 @@
 // an assembly, erase), snapping to a quarter-metre grid and to the ends of beams, and offers a
 // ghost preview so the player sees exactly what a click will build and what it will cost.
 
-import { BEAM_MAX_LENGTH, BEAM_MIN_LENGTH, LINK_TOOLS, PART_CATALOG, linkCost, partCost } from '../parts/part-catalog.js';
-import { beamEnds } from './blueprint.js';
 
 const GRID = 0.25;
 const SNAP_REACH = 0.34;
@@ -14,7 +12,7 @@ function snapToGrid(value) {
   return Math.round(value / GRID) * GRID;
 }
 
-export class BuildTools {
+class BuildTools {
   /**
    * @param host the game: { blueprint, level, site, commit(edit), refuse(message) }
    */

@@ -1,9 +1,6 @@
 // The parts toolbar down the left edge: the hand, the eraser and one button for every part and
 // joint the current challenge allows, each with a live-painted icon, its hotkey and its price.
 
-import { MATERIALS } from '../parts/materials.js';
-import { LINK_TOOLS, PART_CATALOG } from '../parts/part-catalog.js';
-import { paintJointHead, paintPart } from '../render/part-painter.js';
 
 const GROUP_COLOURS = { Structure: '#c98f4e', Joints: '#e8c15a', Motion: '#8d93a0', Power: '#e8503f', Props: '#d9a441', Edit: '#7fc8e8' };
 const HOTKEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '[', ']'];
@@ -61,7 +58,7 @@ function paintToolIcon(canvas, tool, textures) {
   ctx.restore();
 }
 
-export class BuildToolbar {
+class BuildToolbar {
   /**
    * @param element the toolbar's <aside>
    * @param textures the renderer's material patterns, for the icons

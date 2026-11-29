@@ -7,7 +7,7 @@ const DRIVE_RIGHT = new Set(['d', 'arrowright']);
 const THRUST = new Set(['w', 'arrowup']);
 const PAN_THRESHOLD = 5;
 
-export function attachPointerAndKeys(canvas, game, toolbar) {
+function attachPointerAndKeys(canvas, game, toolbar) {
   const held = new Set();
   let panning = null;
 

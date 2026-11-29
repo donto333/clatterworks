@@ -2,12 +2,12 @@
 // outline. Everything in the yard that can fall, roll or be bolted together is one of these.
 
 /** A circle shape of the given radius, in metres. */
-export function circleShape(radius) {
+function circleShape(radius) {
   return { kind: 'circle', radius };
 }
 
 /** A box shape, centred on the body, `width` by `height` metres. */
-export function boxShape(width, height) {
+function boxShape(width, height) {
   const hw = width / 2;
   const hh = height / 2;
   return polygonShape([
@@ -19,7 +19,7 @@ export function boxShape(width, height) {
 }
 
 /** A convex polygon shape. Vertices are local, wound so each edge's outward normal is (edge.y, -edge.x). */
-export function polygonShape(vertices) {
+function polygonShape(vertices) {
   const normals = [];
   for (let i = 0; i < vertices.length; i += 1) {
     const a = vertices[i];
@@ -53,7 +53,7 @@ function shapeMassProperties(shape) {
   return { area: Math.abs(area), inertia: Math.abs(inertia) };
 }
 
-export class RigidBody {
+class RigidBody {
   /**
    * @param shape a shape from circleShape, boxShape or polygonShape
    * @param options x, y, angle, density, friction, restitution, isStatic

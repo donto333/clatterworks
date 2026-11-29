@@ -4,7 +4,7 @@
 
 const STORAGE_KEY = 'clatterworks/progress/v1';
 
-export class ProgressStore {
+class ProgressStore {
   constructor(enabled = true) {
     this.enabled = enabled;
     this.data = { stars: {}, builds: {}, muted: false, lastChallenge: 0 };

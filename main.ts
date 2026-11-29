@@ -1,7 +1,8 @@
 // Hands in Clatterworks, a physics sandbox game (Node 22, standard library only). The game is this
 // directory's game/ folder: plain static files a desktop browser loads offline (game/index.html, one
-// stylesheet and ES modules under game/src/, with its own rigid-body physics engine and no library,
-// no build step and no network request). This program copies game/ and screenshots/ from beside
+// stylesheet and plain scripts under game/src/, with its own rigid-body physics engine and no library,
+// no build step and no network request). It plays served by any static server or opened straight
+// from disk (file://), since it uses classic scripts rather than ES modules. This program copies game/ and screenshots/ from beside
 // this file to /output and writes /output/dossier.json, the summary the judge reads, with the
 // vendored make.fun library. The four screenshots are the scenes shots.json names, rendered by the
 // game itself (tools/take-screenshots.mjs); the first by name is the cover.

@@ -2,14 +2,12 @@
 // builds their contacts, runs the impulse solver and moves everything forward one small step.
 // It also reports the events a game wants to react to: hard impacts and joints that snapped.
 
-import { findContactManifold } from './collision-detection.js';
-import { ContactConstraint } from './contact-solver.js';
 
 const MAX_SPEED = 90;
 const MAX_SPIN = 70;
 const PAIR_KEY_BASE = 1048576;
 
-export class PhysicsWorld {
+class PhysicsWorld {
   constructor(options = {}) {
     this.gravity = options.gravity ?? 13;
     this.solverIterations = options.solverIterations ?? 10;

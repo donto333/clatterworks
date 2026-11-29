@@ -2,11 +2,10 @@
 // price, material, shape and how it is placed. The toolbar, the build tools, the blueprint and
 // the world assembler all read a part's rules from here.
 
-import { boxShape, circleShape } from '../physics/rigid-body.js';
 
-export const BEAM_THICKNESS = 0.4;
-export const BEAM_MIN_LENGTH = 0.75;
-export const BEAM_MAX_LENGTH = 6;
+const BEAM_THICKNESS = 0.4;
+const BEAM_MIN_LENGTH = 0.75;
+const BEAM_MAX_LENGTH = 6;
 
 /**
  * placement:
@@ -16,7 +15,7 @@ export const BEAM_MAX_LENGTH = 6;
  *   'mount'  click on a part to bolt it on rigidly
  *   'tether' click on a part to tie it on with a short rope
  */
-export const PART_CATALOG = {
+const PART_CATALOG = {
   plank: {
     label: 'Plank',
     blurb: 'Light pine beam. Cheap, springy, and it splits under a hard knock.',
@@ -139,17 +138,17 @@ export const PART_CATALOG = {
 };
 
 /** The tools that make links rather than parts, and the hand that edits. */
-export const LINK_TOOLS = {
+const LINK_TOOLS = {
   rivet: { label: 'Rivet', blurb: 'Click where two parts overlap to lock them rigidly together.', group: 'Joints', cost: 4 },
   pivot: { label: 'Pivot', blurb: 'Click a rivet to free it into a hinge, or an overlap to pin one.', group: 'Joints', cost: 6 },
   spring: { label: 'Spring', blurb: 'Drag between two parts for a coil spring: suspension and launchers.', group: 'Joints', cost: 30 },
   rope: { label: 'Rope', blurb: 'Drag between two parts (or the ground) for a rope that only pulls.', group: 'Joints', costPerMetre: 5, cost: 0 },
 };
 
-export const TOOLBAR_GROUPS = ['Structure', 'Joints', 'Motion', 'Power', 'Props'];
+const TOOLBAR_GROUPS = ['Structure', 'Joints', 'Motion', 'Power', 'Props'];
 
 /** What a part costs: beams by the metre, everything else a flat price. */
-export function partCost(part) {
+function partCost(part) {
   const entry = PART_CATALOG[part.kind];
   if (part.fixture) return 0;
   if (entry.placement === 'beam') return Math.round(entry.costPerMetre * part.length);
@@ -157,7 +156,7 @@ export function partCost(part) {
 }
 
 /** What a link costs: rope by the metre, the others a flat price; a part's own built-in links are free. */
-export function linkCost(link) {
+function linkCost(link) {
   if (link.fixture || link.builtIn) return 0;
   const entry = LINK_TOOLS[link.kind];
   if (link.kind === 'rope') return Math.round(entry.costPerMetre * Math.hypot(link.bx - link.ax, link.by - link.ay));
@@ -165,7 +164,7 @@ export function linkCost(link) {
 }
 
 /** The collision shape of a part. */
-export function partShape(part) {
+function partShape(part) {
   const entry = PART_CATALOG[part.kind];
   if (entry.placement === 'beam') return boxShape(part.length, BEAM_THICKNESS);
   if (entry.radius !== undefined) return circleShape(entry.radius);
@@ -173,6 +172,6 @@ export function partShape(part) {
 }
 
 /** Whether other parts can be riveted, pinned or tied onto this kind. */
-export function isStructural(kind) {
+function isStructural(kind) {
   return kind === 'plank' || kind === 'girder' || kind === 'brick' || kind === 'crate';
 }

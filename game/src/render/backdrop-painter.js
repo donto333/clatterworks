@@ -2,11 +2,10 @@
 // ranges of mesas that slide past each other as the camera moves (parallax), and the far-off
 // cranes of other people's yards. All of it is drawn, nothing loaded.
 
-import { createRandom } from '../core/seeded-random.js';
 
 const HORIZON = 0.72;
 
-export class BackdropPainter {
+class BackdropPainter {
   constructor() {
     const random = createRandom(2026);
     /** Each range: how strongly it follows the camera, its colours and its row of buttes. */

@@ -3,15 +3,14 @@
 // fresh physics yard from it, and rewinding throws that yard away and keeps the blueprint. It is
 // also what is saved, undone and costed.
 
-import { BEAM_MAX_LENGTH, BEAM_MIN_LENGTH, BEAM_THICKNESS, LINK_TOOLS, PART_CATALOG, isStructural, linkCost, partCost } from '../parts/part-catalog.js';
 
 /** The id a link uses for "the ground" in place of a part. */
-export const GROUND = 0;
+const GROUND = 0;
 const JOINT_MERGE_DISTANCE = 0.3;
 const MAX_RIVETS_PER_BEAM_END = 3;
 
 /** A world point in a part's own frame. */
-export function toPartSpace(part, x, y) {
+function toPartSpace(part, x, y) {
   const cos = Math.cos(part.angle);
   const sin = Math.sin(part.angle);
   const dx = x - part.x;
@@ -20,7 +19,7 @@ export function toPartSpace(part, x, y) {
 }
 
 /** Whether a world point lies on a part, with `slack` metres of forgiveness. */
-export function partContainsPoint(part, x, y, slack = 0) {
+function partContainsPoint(part, x, y, slack = 0) {
   const entry = PART_CATALOG[part.kind];
   const local = toPartSpace(part, x, y);
   if (entry.placement === 'beam') {
@@ -31,7 +30,7 @@ export function partContainsPoint(part, x, y, slack = 0) {
 }
 
 /** The two ends of a beam part, in world space. */
-export function beamEnds(part) {
+function beamEnds(part) {
   const hx = (Math.cos(part.angle) * part.length) / 2;
   const hy = (Math.sin(part.angle) * part.length) / 2;
   return [
@@ -40,7 +39,7 @@ export function beamEnds(part) {
   ];
 }
 
-export class Blueprint {
+class Blueprint {
   constructor() {
     this.parts = [];
     this.links = [];
@@ -326,6 +325,6 @@ export class Blueprint {
 }
 
 /** The name a tool shows for itself: a part's label or a link tool's. */
-export function toolLabel(tool) {
+function toolLabel(tool) {
   return (PART_CATALOG[tool] ?? LINK_TOOLS[tool])?.label ?? tool;
 }

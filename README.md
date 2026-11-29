@@ -31,7 +31,7 @@ While the yard is live you can grab anything with the mouse and throw it.
 
 ## How it is built
 
-Everything under `game/` is the game; nothing is fetched and nothing is compiled.
+Everything under `game/` is the game; nothing is fetched and nothing is compiled. The scripts are plain (classic) scripts that `game/index.html` loads in order, so the game runs from `file://` as well as from a server.
 
 - `game/src/physics/` is the engine: rigid bodies, SAT collision with clipped manifolds, a warm-started sequential-impulse contact solver, and weld, pivot, motor, spring and rope joints that report their load.
 - `game/src/parts/` and `game/src/build/` are the part catalogue, the blueprint (the design as plain data) and the build tools.
@@ -42,6 +42,8 @@ Everything under `game/` is the game; nothing is fetched and nothing is compiled
 The screenshots in `screenshots/` are frames the game itself rendered: each `?shot=` scene in `shots.json` builds a contraption through the same blueprint calls the tools make and plays the real simulation forward to its moment. `node tools/take-screenshots.mjs` renders them again in headless Chrome.
 
 ## Run it
+
+Double-click `game/index.html`: it plays straight from disk, with no server. Or serve it:
 
 ```sh
 node serve.ts

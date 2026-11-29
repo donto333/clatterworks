@@ -3,7 +3,7 @@
 // little fanfare for a win. No audio file is loaded. Browsers only allow sound after a click or a
 // key press, so the audio graph is built on the first one.
 
-export class WorkshopSounds {
+class WorkshopSounds {
   constructor() {
     this.audio = null;
     this.master = null;

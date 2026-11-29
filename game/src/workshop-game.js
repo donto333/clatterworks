@@ -2,10 +2,6 @@
 // (yard paused, tools active) and live (physics running, machines under the player's keys),
 // judges the challenge, awards stars, and each frame hands the renderer and the HUD what to show.
 
-import { Blueprint } from './build/blueprint.js';
-import { BuildTools } from './build/build-tools.js';
-import { CHALLENGES, createSite, starsFor } from './challenges/challenge-list.js';
-import { PHYSICS_STEP, YardSimulation } from './yard/yard-simulation.js';
 
 const MAX_UNDO = 60;
 const MAX_STEPS_PER_FRAME = 5;
@@ -22,7 +18,7 @@ const BUILD_HINTS = {
   erase: 'Click one of your parts, rivets, springs or ropes to remove it. Right-click erases with any tool.',
 };
 
-export class WorkshopGame {
+class WorkshopGame {
   /**
    * @param parts { renderer, camera, effects, sounds, hud, toolbar, store }
    */

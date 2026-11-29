@@ -10,7 +10,7 @@ function starMarkup(earned, outOf = 3) {
   return html;
 }
 
-export class HeadsUpDisplay {
+class HeadsUpDisplay {
   /**
    * @param handlers { onPlayToggle, onSlowMo, onUndo, onClear, onMenu, onSound, onPickChallenge, onNext }
    */

@@ -49,7 +49,7 @@ class Joint {
 }
 
 /** A pin through both bodies at one world point. `weld` also locks their relative angle; a motor spins it. */
-export class PivotJoint extends Joint {
+class PivotJoint extends Joint {
   constructor(a, b, worldX, worldY, options = {}) {
     super(a, b);
     this.kind = options.weld ? 'weld' : 'pivot';
@@ -302,7 +302,7 @@ class LineJoint extends Joint {
 }
 
 /** A coil spring: it pulls and pushes toward its rest length, with a bounce frequency and damping. */
-export class SpringJoint extends LineJoint {
+class SpringJoint extends LineJoint {
   constructor(a, b, ax, ay, bx, by, options = {}) {
     super(a, b, ax, ay, bx, by);
     this.kind = 'spring';
@@ -338,7 +338,7 @@ export class SpringJoint extends LineJoint {
 }
 
 /** A rope: slack until its anchors are a rope's length apart, then it only ever pulls. */
-export class RopeJoint extends LineJoint {
+class RopeJoint extends LineJoint {
   constructor(a, b, ax, ay, bx, by, options = {}) {
     super(a, b, ax, ay, bx, by);
     this.kind = 'rope';

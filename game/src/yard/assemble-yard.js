@@ -2,22 +2,16 @@
 // part, one joint per link, with rivet strength taken from the weaker material and parts that
 // are bolted together (or overlap inside one assembly) set to pass through each other.
 
-import { GROUND } from '../build/blueprint.js';
-import { MATERIALS } from '../parts/materials.js';
-import { PART_CATALOG, partShape } from '../parts/part-catalog.js';
-import { PivotJoint, RopeJoint, SpringJoint } from '../physics/joints.js';
-import { PhysicsWorld } from '../physics/physics-world.js';
-import { RigidBody, boxShape } from '../physics/rigid-body.js';
 
 const ROPE_BREAK_FORCE = 520;
 const SPRING_BREAK_FORCE = 430;
 const ROPE_SLACK = 1.03;
 const OVERLAP_TO_IGNORE = 0.012;
 const EMBED_DEPTH = 0.004;
-export const GRAVITY = 13;
+const GRAVITY = 13;
 
 /** The live record the simulation keeps for one part: its catalogue entry, material and changing state. */
-export function createPartState(part) {
+function createPartState(part) {
   const entry = PART_CATALOG[part.kind];
   return {
     id: part.id,
@@ -55,7 +49,7 @@ function createTerrainBody(slab) {
 }
 
 /** The body for one blueprint part, at rest where the blueprint has it. */
-export function createPartBody(part) {
+function createPartBody(part) {
   const state = createPartState(part);
   const body = new RigidBody(partShape(part), {
     x: part.x,
@@ -91,7 +85,7 @@ function jointStrength(link, partA, partB, level) {
  * Build the yard. Answers the world, the terrain bodies, a map from part id to body and a map
  * from link id to joint.
  */
-export function assembleYard(level, blueprint) {
+function assembleYard(level, blueprint) {
   const world = new PhysicsWorld({ gravity: GRAVITY });
   const terrain = [];
   for (const slab of level.terrain) terrain.push(world.addBody(createTerrainBody(slab)));

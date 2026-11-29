@@ -2,7 +2,6 @@
 // rotated, at `scale` pixels to the metre, so the same code paints the yard, the ghost under the
 // cursor and the little icons on the toolbar.
 
-import { BEAM_THICKNESS, PART_CATALOG } from '../parts/part-catalog.js';
 
 const OUTLINE = '#2a1c14';
 
@@ -396,12 +395,12 @@ const PAINTERS = {
 };
 
 /** Paint one part (a live part state, or anything shaped like one) at the origin. */
-export function paintPart(ctx, scale, part, textures, time = 0) {
+function paintPart(ctx, scale, part, textures, time = 0) {
   PAINTERS[part.kind](ctx, scale, part, textures, time);
 }
 
 /** Trace a part's silhouette as a path, for shadows and selection outlines. */
-export function tracePartSilhouette(ctx, scale, part) {
+function tracePartSilhouette(ctx, scale, part) {
   const entry = part.entry ?? PART_CATALOG[part.kind];
   if (entry.placement === 'beam') {
     traceBeam(ctx, part.length * scale, BEAM_THICKNESS * scale, part.jagged ?? 0);
@@ -414,7 +413,7 @@ export function tracePartSilhouette(ctx, scale, part) {
 }
 
 /** A rivet head (rigid) or a pivot pin (free), coloured from brass to red as its joint nears breaking. */
-export function paintJointHead(ctx, scale, kind, stress) {
+function paintJointHead(ctx, scale, kind, stress) {
   const radius = scale * 0.11;
   const heat = Math.max(0, Math.min(1, stress));
   const red = Math.round(232 + (240 - 232) * heat);

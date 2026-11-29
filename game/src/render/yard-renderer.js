@@ -2,17 +2,12 @@
 // height line, crane), every part with its shadow, ropes and springs, rivet heads coloured by
 // stress, the effects, and the build ghost under the cursor.
 
-import { PART_CATALOG } from '../parts/part-catalog.js';
-import { MATERIALS } from '../parts/materials.js';
-import { BackdropPainter } from './backdrop-painter.js';
-import { createMaterialTextures } from './material-textures.js';
-import { paintJointHead, paintPart, tracePartSilhouette } from './part-painter.js';
 
 const SHADOW_OFFSET_X = 0.1;
 const SHADOW_OFFSET_Y = 0.16;
 const LABEL_FONT = '"Trebuchet MS", "Segoe UI", sans-serif';
 
-export class YardRenderer {
+class YardRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');

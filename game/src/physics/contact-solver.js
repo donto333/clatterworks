@@ -9,7 +9,7 @@ const BOUNCE_THRESHOLD = 1.2;
 /** No single contact point pushes harder than this in one step: a backstop against two rigid constraints that cannot both be met. */
 const MAX_NORMAL_IMPULSE = 160;
 
-export class ContactConstraint {
+class ContactConstraint {
   constructor(a, b) {
     this.a = a;
     this.b = b;

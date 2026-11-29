@@ -3,11 +3,8 @@
 // off, planks split, rivets shear, glass shatters; and each of those tells the effects and the
 // sounds what just happened.
 
-import { PART_CATALOG } from '../parts/part-catalog.js';
-import { RigidBody, boxShape } from '../physics/rigid-body.js';
-import { assembleYard, createPartState } from './assemble-yard.js';
 
-export const PHYSICS_STEP = 1 / 120;
+const PHYSICS_STEP = 1 / 120;
 const MIN_FRAGMENT_LENGTH = 0.55;
 const KEG_IMPACT_FUSE = 7.5;
 const GLASS_BREAK_IMPACT = 7.5;
@@ -16,7 +13,7 @@ const SETTLING_SECONDS = 0.35;
 const GRAB_STIFFNESS = 90;
 const GRAB_DAMPING = 14;
 
-export class YardSimulation {
+class YardSimulation {
   /**
    * @param level the challenge being played
    * @param blueprint the design to assemble

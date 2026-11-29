@@ -1,18 +1,6 @@
 // Entry point: build the workshop's pieces, wire them to the page, and run the frame loop.
 // With ?shot=<name> in the address it stages one of the fixed screenshot scenes instead.
-
-import { WorkshopSounds } from './audio/workshop-sounds.js';
-import { CHALLENGES } from './challenges/challenge-list.js';
-import { ProgressStore } from './core/progress-store.js';
-import { createRandom } from './core/seeded-random.js';
-import { attachPointerAndKeys } from './input/pointer-and-keys.js';
-import { Camera } from './render/camera.js';
-import { ImpactEffects } from './render/impact-effects.js';
-import { YardRenderer } from './render/yard-renderer.js';
-import { stageScreenshotScene } from './screenshots/staged-scenes.js';
-import { BuildToolbar } from './ui/build-toolbar.js';
-import { HeadsUpDisplay } from './ui/heads-up-display.js';
-import { WorkshopGame } from './workshop-game.js';
+// index.html loads it last, after every script whose classes and functions it uses.
 
 const TOP_BAR_HEIGHT = 64;
 const TOOLBAR_WIDTH = 208;
@@ -46,8 +34,9 @@ const hud = new HeadsUpDisplay({
   onPickChallenge: (index) => game.loadChallenge(index),
   onNext: () => game.nextChallenge(),
 });
-const toolbar = new BuildToolbar(document.getElementById('build-toolbar'), renderer.textures, (tool) => game.selectTool(tool));
-game = new WorkshopGame({ renderer, camera, effects, sounds, hud, toolbar, store });
+// Not named `toolbar`: in a classic script that would clash with the browser's own window.toolbar.
+const partsToolbar = new BuildToolbar(document.getElementById('build-toolbar'), renderer.textures, (tool) => game.selectTool(tool));
+game = new WorkshopGame({ renderer, camera, effects, sounds, hud, toolbar: partsToolbar, store });
 
 /** Fit the canvas to the window and keep the yard centred in the space the chrome leaves free. */
 function layout() {
@@ -58,7 +47,7 @@ function layout() {
 
 layout();
 window.addEventListener('resize', layout);
-attachPointerAndKeys(canvas, game, toolbar);
+attachPointerAndKeys(canvas, game, partsToolbar);
 
 if (shotName !== null) {
   stageScreenshotScene(shotName, game);

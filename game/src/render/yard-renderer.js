@@ -7,6 +7,40 @@ const SHADOW_OFFSET_X = 0.1;
 const SHADOW_OFFSET_Y = 0.16;
 const LABEL_FONT = '"Trebuchet MS", "Segoe UI", sans-serif';
 
+/** Below this stress a beam shows no glow: resting loads stay quiet. */
+const STRESS_VISIBLE = 0.3;
+
+/** The highest stress on any breakable joint of each body: how close that part is to tearing loose. */
+function measureBeamLoads(joints) {
+  const load = new Map();
+  for (const joint of joints) {
+    if (joint.breakForce === Infinity && joint.breakTorque === Infinity) continue;
+    for (const body of [joint.a, joint.b]) {
+      if (joint.stress > (load.get(body) ?? 0)) load.set(body, joint.stress);
+    }
+  }
+  return load;
+}
+
+/**
+ * Stress vision: a part under load glows over its own texture, amber for a working load
+ * through to hot red as its rivets near their limit, so the load path through a build shows.
+ */
+function paintStressGlow(ctx, scale, part, stress) {
+  const heat = Math.min(1, (stress - STRESS_VISIBLE) / (1 - STRESS_VISIBLE));
+  const green = Math.round(190 - 160 * heat);
+  ctx.save();
+  tracePartSilhouette(ctx, scale, part);
+  ctx.globalAlpha = 0.08 + 0.3 * heat;
+  ctx.fillStyle = `rgb(255,${green},40)`;
+  ctx.fill();
+  ctx.globalAlpha = 0.35 + 0.5 * heat;
+  ctx.strokeStyle = `rgb(255,${Math.round(green * 0.8)},30)`;
+  ctx.lineWidth = Math.max(1.5, scale * 0.045);
+  ctx.stroke();
+  ctx.restore();
+}
+
 class YardRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -342,6 +376,7 @@ class YardRenderer {
   }
 
   drawParts(ctx, zoom, sim, scene) {
+    const load = scene.mode === 'live' ? measureBeamLoads(sim.world.joints) : null;
     for (const body of sim.world.bodies) {
       const part = body.part;
       if (part === null || part.kind === 'terrain') continue;
@@ -349,6 +384,8 @@ class YardRenderer {
       ctx.translate(body.x * zoom, body.y * zoom);
       ctx.rotate(body.angle);
       paintPart(ctx, zoom, part, this.textures, scene.time);
+      const stress = load === null ? 0 : load.get(body) ?? 0;
+      if (stress > STRESS_VISIBLE) paintStressGlow(ctx, zoom, part, stress);
       if (scene.mode === 'build' && scene.hoverPart === part.id) {
         tracePartSilhouette(ctx, zoom, part);
         ctx.strokeStyle = scene.hoverColour ?? '#ffffff';

@@ -41,6 +41,36 @@ function buildRocketCart(blueprint, site) {
   blueprint.placeBeam('plank', 3.5, -0.75, 3.5, 0.1, site);
 }
 
+/**
+ * The cover's machine, built inside Gorge Run's $900 budget: a girder chassis on two motor
+ * wheels, a braced plank cab frame under a plank roof, two rockets on the
+ * chassis, a balloon to lighten it and the cargo riding in the middle, with a launch ramp at
+ * the lip of the gorge.
+ */
+function buildRocketTruck(blueprint, site) {
+  const cargo = blueprint.parts.find((part) => part.tag === 'cargo');
+  const deck = -0.6;
+  const roof = -2.5;
+  blueprint.placeBeam('girder', -11.6, deck, -5.6, deck, site);
+  blueprint.placeAxle('motorWheel', -11.3, deck);
+  blueprint.placeAxle('motorWheel', -5.9, deck);
+  blueprint.placeBeam('plank', -10.4, deck, -10.4, roof, site);
+  blueprint.placeBeam('plank', -6.8, deck, -6.8, roof, site);
+  blueprint.placeBeam('plank', -10.8, roof, -6.4, roof, site);
+  blueprint.placeBeam('plank', -11.6, deck, -10.4, roof, site);
+  blueprint.placeBeam('plank', -5.6, deck, -6.8, roof, site);
+  cargo.x = -8.6;
+  cargo.y = deck - 0.66;
+  blueprint.placeMount('thruster', -11.0, deck, ROCKET_ANGLE);
+  blueprint.placeMount('thruster', -7.4, deck, ROCKET_ANGLE);
+  blueprint.placeTether('balloon', -8.6, roof);
+  blueprint.placeBeam('plank', 1.5, 0.1, 5.4, -1.5, site);
+  blueprint.placeBeam('plank', 5.4, -1.5, 5.4, 0.1, site);
+  blueprint.placeBeam('plank', 3.5, -0.75, 3.5, 0.1, site);
+}
+
+const ROCKET_ANGLE = -0.3;
+
 /** A plank deck over the brook, carried on a plank arch sprung from both banks. */
 function buildArchBridge(blueprint, site) {
   blueprint.placeBeam('plank', -6.5, 0.2, -0.5, 0.2, site);
@@ -67,7 +97,7 @@ const SCENES = {
   /** Mid-flight: the rocket cart has left the ramp and is over the gorge with both rockets burning. */
   flight: {
     challenge: 'gorge-run',
-    build: buildRocketCart,
+    build: buildRocketTruck,
     live: true,
     maxSteps: 900,
     keys(game) {
@@ -76,10 +106,14 @@ const SCENES = {
     },
     done(game) {
       const cargo = game.sim.bodiesTagged('cargo')[0];
-      return cargo === undefined || cargo.x > 8.8;
+      return cargo === undefined || cargo.x > (game.shotTargetX ?? 8.8);
     },
     finish(game) {
-      game.camera.frame({ x: 7.2, y: -3.1, width: 30 });
+      // Frame the truck close, a little ahead of it, so the machine fills the cover.
+      const cargo = game.sim.bodiesTagged('cargo')[0];
+      const x = cargo === undefined ? 7.2 : cargo.x + 1.5;
+      const y = cargo === undefined ? -3.1 : Math.min(-2.2, cargo.y + 0.4);
+      game.camera.frame({ x, y, width: game.shotWidth ?? 20 });
     },
   },
   /** Mid-collapse: three kegs have just gone off inside the condemned tower. */
@@ -97,6 +131,9 @@ const SCENES = {
     },
     done(game) {
       return game.sim.time > 1.2;
+    },
+    finish(game) {
+      game.camera.frame({ x: 0, y: -5.6, width: 25 });
     },
   },
   /** The drawing board: a tower half built, with the next plank being dragged into place. */

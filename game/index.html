@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clatterworks: a contraption yard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles/workshop.css">
+</head>
+<body>
+<main id="workshop">
+  <canvas id="yard-canvas" aria-label="The yard: build contraptions from beams, wheels, rockets and kegs, then set them loose"></canvas>
+
+  <header id="top-bar">
+    <div id="game-logo">CLATTER<b>WORKS</b></div>
+    <div id="challenge-card">
+      <div id="challenge-title"></div>
+      <div id="challenge-brief"></div>
+    </div>
+    <div id="goal-meter" title="Progress toward the challenge goal">
+      <div id="goal-progress-fill"></div>
+      <span id="goal-status"></span>
+    </div>
+    <div id="budget-readout" title="What your build has cost of the challenge budget"></div>
+    <div id="star-row" title="Stars earned on this challenge"></div>
+    <nav id="yard-controls">
+      <button id="play-button" class="primary" title="Set the yard live (Space)"></button>
+      <button id="slowmo-button" title="Slow motion (T)">Slow-mo</button>
+      <button id="undo-button" title="Undo the last edit (Z)">Undo</button>
+      <button id="clear-button" title="Clear everything you built">Clear</button>
+      <button id="challenges-button" title="Pick another challenge (Esc)">Menu</button>
+      <button id="sound-button" title="Sound on or off (M)">♪</button>
+    </nav>
+  </header>
+
+  <aside id="build-toolbar" aria-label="Parts and tools"></aside>
+
+  <div id="fuel-gauge" hidden><span>ROCKET FUEL</span><div id="fuel-gauge-fill"></div></div>
+  <div id="live-controls-card" hidden></div>
+  <footer id="hint-bar"></footer>
+  <div id="toast-message" role="status" aria-live="polite"></div>
+
+  <section id="result-banner" hidden>
+    <div id="result-title"></div>
+    <div id="result-stars"></div>
+    <div id="result-detail"></div>
+    <div id="result-actions">
+      <button id="result-rewind-button">Back to the drawing board</button>
+      <button id="result-next-button" class="primary">Next challenge</button>
+    </div>
+  </section>
+
+  <section id="challenge-menu" hidden>
+    <h1>CLATTER<b>WORKS</b></h1>
+    <p id="menu-tagline">Bolt it together. Set it loose. Watch what breaks. Build it better.</p>
+    <div id="challenge-grid"></div>
+    <p id="menu-footnote">Build with the mouse · Space sets the yard live · A/D drive · W rockets · X kegs · R rewinds</p>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

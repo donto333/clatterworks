@@ -1,0 +1,330 @@
+/* The workshop's chrome: a walnut-and-brass frame round the yard. The canvas fills the window;
+   the top bar, the parts toolbar and the hint bar sit over its edges. */
+
+:root {
+  --walnut: #2b1d14;
+  --walnut-light: #40291b;
+  --brass: #d1a03a;
+  --brass-dark: #8a6520;
+  --cream: #f8ecd2;
+  --ember: #ee7a2b;
+  --leaf: #5fd070;
+  --alarm: #ef5a47;
+  --bar-height: 64px;
+  --toolbar-width: 208px;
+  --hint-height: 30px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1a120c;
+  color: var(--cream);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  user-select: none;
+}
+
+#workshop { position: fixed; inset: 0; }
+
+#yard-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+button {
+  font: inherit;
+  font-weight: 800;
+  color: var(--cream);
+  background: linear-gradient(#5a3a25, #3b2618);
+  border: 2px solid var(--brass-dark);
+  border-radius: 9px;
+  padding: 7px 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #140c07, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+button:hover { border-color: var(--brass); filter: brightness(1.15); }
+button:active { transform: translateY(2px); box-shadow: none; }
+button.primary { background: linear-gradient(#f59a45, #d95f1c); border-color: #ffd08a; color: #2a1408; }
+button.active { background: linear-gradient(#f0c75a, #c9952c); color: #2a1408; border-color: #fff0c0; }
+button:disabled { opacity: 0.45; cursor: default; filter: none; }
+
+/* ---- top bar ---- */
+#top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--bar-height);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 14px;
+  background: linear-gradient(var(--walnut-light), var(--walnut));
+  border-bottom: 3px solid var(--brass);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+#game-logo, #challenge-menu h1 {
+  font-family: "Arial Black", "Trebuchet MS", sans-serif;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--cream);
+  text-shadow: 0 2px 0 #140c07;
+}
+#game-logo { font-size: 18px; letter-spacing: 1px !important; width: calc(var(--toolbar-width) - 24px); flex: none; }
+#game-logo b, #challenge-menu h1 b { color: var(--ember); }
+
+#challenge-card { flex: none; width: 236px; line-height: 1.12; }
+#challenge-title { font-size: 18px; font-weight: 900; color: #ffd98a; white-space: nowrap; }
+#challenge-brief { font-size: 12px; opacity: 0.92; }
+
+#goal-meter {
+  position: relative;
+  flex: 1 1 150px;
+  min-width: 120px;
+  height: 34px;
+  border-radius: 17px;
+  border: 2px solid var(--brass-dark);
+  background: #170f0a;
+  overflow: hidden;
+}
+#goal-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: repeating-linear-gradient(-45deg, #3fae55 0 12px, #58c96b 12px 24px);
+  transition: width 0.2s;
+}
+#goal-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000;
+  white-space: nowrap;
+}
+
+#budget-readout {
+  flex: none;
+  min-width: 112px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #170f0a;
+  border: 2px solid var(--brass-dark);
+  color: #9ff0a8;
+}
+#budget-readout.over { color: var(--alarm); }
+#budget-readout small { display: block; font-size: 10px; letter-spacing: 1px; color: var(--cream); opacity: 0.7; }
+
+#star-row, #result-stars { flex: none; font-size: 21px; letter-spacing: 1px; color: #5a4633; }
+#star-row .earned, #result-stars .earned, .challenge-tile .earned { color: #ffd04a; text-shadow: 0 0 8px rgba(255, 190, 60, 0.7); }
+
+#yard-controls { display: flex; gap: 5px; flex: none; }
+#yard-controls button { font-size: 12px; padding: 8px 8px; }
+#play-button { min-width: 92px; font-size: 15px !important; }
+
+/* ---- parts toolbar ---- */
+#build-toolbar {
+  position: absolute;
+  top: var(--bar-height);
+  left: 0;
+  bottom: 0;
+  width: var(--toolbar-width);
+  padding: 8px 8px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: linear-gradient(90deg, var(--walnut), var(--walnut-light));
+  border-right: 3px solid var(--brass);
+  box-shadow: 4px 0 14px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+#build-toolbar h2 {
+  margin: 0 0 2px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: var(--brass);
+  text-align: center;
+}
+.tool-button {
+  display: grid;
+  grid-template-columns: 18px 50px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 46px;
+  padding: 0 7px 0 4px;
+  text-align: left;
+  border-radius: 8px;
+  border-left: 6px solid var(--group-colour, var(--brass-dark));
+}
+.tool-button canvas { width: 50px; height: 30px; }
+.tool-button .tool-key { font-size: 11px; opacity: 0.65; text-align: center; }
+.tool-button .tool-name { font-size: 14px; white-space: nowrap; overflow: hidden; }
+.tool-button .tool-cost { font-size: 11px; color: #9ff0a8; font-weight: 700; }
+.tool-button.selected {
+  background: linear-gradient(#f6d16a, #d39a26);
+  color: #2a1408;
+  border-color: #fff3c9;
+  box-shadow: 0 0 0 2px #fff3c9, 0 0 16px rgba(255, 200, 80, 0.75);
+}
+.tool-button.selected .tool-cost { color: #1d5a26; }
+.tool-button.selected .tool-key { opacity: 0.9; }
+#build-toolbar.live .tool-button:not(.always) { opacity: 0.82; pointer-events: none; }
+
+#yard-stats {
+  margin-top: auto;
+  padding: 8px 10px 9px;
+  border-radius: 9px;
+  background: #170f0a;
+  border: 2px solid var(--brass-dark);
+  font-size: 12px;
+  line-height: 1.6;
+}
+#yard-stats h3 { margin: 0 0 2px; font-size: 11px; letter-spacing: 2px; color: var(--brass); }
+#yard-stats div { display: flex; justify-content: space-between; }
+#yard-stats b { color: #9ff0a8; }
+#yard-stats .stress-bar { height: 9px; margin-top: 4px; border-radius: 5px; background: #2e2118; overflow: hidden; display: block; }
+#yard-stats .stress-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #63d471, #f2c230 60%, #ef5a47); }
+
+/* ---- hint bar, toast, gauges ---- */
+#hint-bar {
+  position: absolute;
+  left: var(--toolbar-width);
+  right: 0;
+  bottom: 0;
+  height: var(--hint-height);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 13px;
+  background: rgba(30, 19, 12, 0.88);
+  border-top: 2px solid var(--brass-dark);
+  white-space: nowrap;
+  overflow: hidden;
+}
+#hint-bar kbd, #live-controls-card kbd, #menu-footnote kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  margin: 0 2px;
+  text-align: center;
+  font: 800 12px "Trebuchet MS", sans-serif;
+  color: #2a1408;
+  background: var(--cream);
+  border-radius: 5px;
+  border-bottom: 2px solid #b9a67e;
+}
+
+#toast-message {
+  position: absolute;
+  left: calc(var(--toolbar-width) + 50% - var(--toolbar-width) / 2);
+  transform: translateX(-50%);
+  bottom: 48px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(239, 90, 71, 0.95);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+#toast-message.show { opacity: 1; }
+
+#fuel-gauge {
+  position: absolute;
+  right: 14px;
+  top: calc(var(--bar-height) + 12px);
+  width: 190px;
+  padding: 7px 9px 8px;
+  border-radius: 10px;
+  background: rgba(30, 19, 12, 0.88);
+  border: 2px solid var(--brass-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+#fuel-gauge div { margin-top: 5px; height: 11px; border-radius: 6px; background: linear-gradient(90deg, #f2a03d, #63d471); }
+
+#live-controls-card {
+  position: absolute;
+  left: calc(var(--toolbar-width) + 14px);
+  top: calc(var(--bar-height) + 12px);
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(30, 19, 12, 0.86);
+  border: 2px solid var(--brass-dark);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* ---- result banner ---- */
+#result-banner {
+  position: absolute;
+  left: calc(var(--toolbar-width) + (100% - var(--toolbar-width)) / 2);
+  transform: translateX(-50%);
+  top: calc(var(--bar-height) + 16px);
+  min-width: 430px;
+  padding: 12px 22px 14px;
+  text-align: center;
+  border-radius: 16px;
+  background: linear-gradient(rgba(64, 41, 27, 0.97), rgba(43, 29, 20, 0.97));
+  border: 3px solid var(--brass);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(20, 12, 7, 0.5);
+}
+#result-banner.lost { border-color: var(--alarm); }
+#result-title { font: 900 27px "Arial Black", "Trebuchet MS", sans-serif; letter-spacing: 1px; color: #ffd98a; text-shadow: 0 2px 0 #140c07; }
+#result-banner.lost #result-title { color: #ff9c8c; }
+#result-stars { font-size: 38px; line-height: 1.1; }
+#result-detail { font-size: 14px; margin: 2px 0 10px; opacity: 0.95; }
+#result-actions { display: flex; gap: 10px; justify-content: center; }
+
+/* ---- challenge menu ---- */
+#challenge-menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(circle at 50% 35%, rgba(64, 41, 27, 0.9), rgba(16, 10, 6, 0.96));
+}
+#challenge-menu h1 { margin: 0; font-size: 62px; letter-spacing: 4px; }
+#menu-tagline { margin: 0 0 12px; font-size: 18px; color: #ffd98a; }
+#challenge-grid { display: grid; grid-template-columns: repeat(4, 232px); gap: 14px; justify-content: center; }
+.challenge-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 148px;
+  padding: 13px 14px;
+  text-align: left;
+  border-radius: 14px;
+  font-weight: 400;
+}
+.challenge-tile .tile-number { font-size: 11px; letter-spacing: 2px; color: var(--brass); font-weight: 800; }
+.challenge-tile .tile-title { font-size: 20px; font-weight: 900; color: #ffd98a; }
+.challenge-tile .tile-brief { font-size: 13px; line-height: 1.25; flex: 1; }
+.challenge-tile .tile-stars { font-size: 20px; letter-spacing: 2px; color: #5a4633; }
+#menu-footnote { margin-top: 14px; font-size: 13px; opacity: 0.8; }
+
+[hidden] { display: none !important; }
